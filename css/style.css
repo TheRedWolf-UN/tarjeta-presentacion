@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap');
+
+/* ── Variables ── */
+:root {
+    --bg:        rgb(30, 0, 54);
+    --card-bg:   whitesmoke;
+    --red:       #cc0000;
+    --red-bright:#ff2222;
+    --lime:      #00ff41;
+    --purple-mid:rgb(80, 0, 120);
+    --text-dark: #1a001a;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+
+    /* subtle radial glow in the background */
+    background-image:
+        radial-gradient(ellipse 60% 50% at 50% 50%, rgba(180,0,60,0.15), transparent),
+        radial-gradient(ellipse 80% 80% at 80% 20%, rgba(80,0,120,0.3), transparent);
+}
+
+/* ── Card ── */
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: var(--card-bg);
+    width: min(760px, 92vw);
+    min-height: 220px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow:
+        0 0 0 1px rgba(204,0,0,0.4),
+        0 0 40px rgba(204,0,0,0.25),
+        0 20px 60px rgba(0,0,0,0.6);
+    animation: cardIn 0.7s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* ── Left panel ── */
+.card-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 30px 28px;
+    background: linear-gradient(160deg, var(--bg) 0%, var(--purple-mid) 100%);
+    min-width: 160px;
+    align-self: stretch;
+    flex-shrink: 0;
+}
+
+/* ── Avatar ── */
+.avatar-wrapper {
+    position: relative;
+    width: 90px;
+    height: 90px;
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--red-bright);
+    display: block;
+    position: relative;
+    z-index: 1;
+    /* fallback colour if image missing */
+    background: var(--purple-mid);
+}
+
+.avatar-glow {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(var(--red-bright), var(--lime), var(--red-bright));
+    animation: spin 4s linear infinite;
+    z-index: 0;
+    opacity: 0.6;
+    filter: blur(4px);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Nickname ── */
+.nickname {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--lime);
+    text-shadow: 0 0 8px rgba(0,255,65,0.7);
+    text-transform: uppercase;
+    animation: flicker 5s infinite;
+}
+
+@keyframes flicker {
+    0%,96%,100% { opacity: 1; }
+    97%          { opacity: 0.5; }
+    98%          { opacity: 1; }
+    99%          { opacity: 0.7; }
+}
+
+.divider {
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red-bright), transparent);
+}
+
+/* ── Right panel ── */
+.card-right {
+    flex: 1;
+    padding: 32px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tag {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--red);
+    text-transform: uppercase;
+    animation: cardIn 0.9s 0.2s both;
+}
+
+.name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.1rem, 3vw, 1.55rem);
+    font-weight: 900;
+    color: var(--text-dark);
+    line-height: 1.25;
+    animation: cardIn 0.9s 0.3s both;
+}
+
+.name span {
+    color: var(--red);
+}
+
+.role {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    font-weight: 400;
+    color: #444;
+    letter-spacing: 0.04em;
+    animation: cardIn 0.9s 0.4s both;
+}
+
+/* ── Badges ── */
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+    animation: cardIn 0.9s 0.5s both;
+}
+
+.badge {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 4px 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(204,0,0,0.4);
+    color: var(--text-dark);
+    background: rgba(204,0,0,0.07);
+    transition: background 0.25s, border-color 0.25s;
+}
+
+.badge:hover {
+    background: rgba(204,0,0,0.18);
+    border-color: var(--red-bright);
+}
+
+/* ── Corner decorations ── */
+.corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--red-bright);
+    border-style: solid;
+    opacity: 0.7;
+}
+.corner.tl { top:  6px; left:  6px; border-width: 2px 0 0 2px; }
+.corner.tr { top:  6px; right: 6px; border-width: 2px 2px 0 0; }
+.corner.bl { bottom: 6px; left:  6px; border-width: 0 0 2px 2px; }
+.corner.br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
